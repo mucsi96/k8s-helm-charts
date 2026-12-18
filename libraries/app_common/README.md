@@ -1,6 +1,6 @@
 # app-common
 
-Helm **library chart** used by container/static client, Spring, Go, Node and Rust charts. It renders
+Helm **library chart** used by container/static client, Spring, Go, Node, Rust and Python charts. It renders
 no resources independently and requires no cluster release. Each application
 release still owns the resources produced by these helpers.
 
@@ -26,7 +26,7 @@ Run `python3 scripts/build_app_dependencies.py` after checkout or library edits.
 The dependency is bundled inside each published app chart, so installing an app
 does not require this repository or another chart repository/release.
 
-When changing templates, bump this library's semantic version and update all six
+When changing templates, bump this library's semantic version and update all seven
 consumer dependency versions. Regenerate their locks with
 `helm dependency update --skip-refresh charts/<chart>` for each consumer.
 Their Chart.yaml changes trigger the

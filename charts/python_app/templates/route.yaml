@@ -1,0 +1,3 @@
+{{- if .Values.route.enabled }}
+{{- include "app-common.api.route" . }}
+{{- end }}
