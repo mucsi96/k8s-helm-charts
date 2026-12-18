@@ -73,6 +73,14 @@ jobs:
           suffix: '.0.0'
           src: charts/rust_app
 
+      - name: Get next version for python-app
+        id: python-app-version
+        uses: mucsi96/get-next-version@main
+        with:
+          prefix: python-app
+          suffix: '.0.0'
+          src: charts/python_app
+
       - name: Get next version for node-app
         id: node-app-version
         uses: mucsi96/get-next-version@main
@@ -112,6 +120,7 @@ jobs:
           python3 scripts/set_chart_version.py charts/spring_app/Chart.yaml "${{ steps.spring-app-version.outputs.version }}" "${{ steps.spring-app-version.outputs.tag }}"
           python3 scripts/set_chart_version.py charts/go_app/Chart.yaml "${{ steps.go-app-version.outputs.version }}" "${{ steps.go-app-version.outputs.tag }}"
           python3 scripts/set_chart_version.py charts/rust_app/Chart.yaml "${{ steps.rust-app-version.outputs.version }}" "${{ steps.rust-app-version.outputs.tag }}"
+          python3 scripts/set_chart_version.py charts/python_app/Chart.yaml "${{ steps.python-app-version.outputs.version }}" "${{ steps.python-app-version.outputs.tag }}"
           python3 scripts/set_chart_version.py charts/node_app/Chart.yaml "${{ steps.node-app-version.outputs.version }}" "${{ steps.node-app-version.outputs.tag }}"
           python3 scripts/set_chart_version.py charts/postgres_db/Chart.yaml "${{ steps.postgres-db-version.outputs.version }}" "${{ steps.postgres-db-version.outputs.tag }}"
           python3 scripts/set_chart_version.py charts/redis/Chart.yaml "${{ steps.redis-version.outputs.version }}" "${{ steps.redis-version.outputs.tag }}"
@@ -132,6 +141,7 @@ jobs:
           python3 scripts/check_spa_frontend.py
           python3 scripts/check_static_spa_frontend.py
           python3 scripts/check_rust_app.py
+          python3 scripts/check_python_app.py
 
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@v1.7.0

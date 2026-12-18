@@ -1,0 +1,40 @@
+appPort: 8080
+basePath: /
+route:
+  enabled: true
+auth: null
+replicaCount: 1
+imagePullSecrets: []
+serviceAccountName: ""
+clientId: ""
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false
+  annotations: {}
+env: {}
+envFrom: []
+configFile: []
+persistentVolumeClaims: []
+extraVolumes: []
+extraVolumeMounts: []
+podAnnotations: {}
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+terminationGracePeriodSeconds: 30
+lifecycle: {}
+health:
+  livenessPath: /healthz
+  readinessPath: /healthz
+resources:
+  requests:
+    cpu: 10m
+    memory: 128Mi
+  limits:
+    memory: 512Mi

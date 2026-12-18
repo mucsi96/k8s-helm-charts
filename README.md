@@ -14,6 +14,7 @@ This repository contains reusable Helm charts for deploying various types of app
 - [spring_app](#spring_app) - Spring Boot Java applications
 - [go_app](#go_app) - Go HTTP applications with a management listener
 - [rust_app](#rust_app) - Distroless Rust HTTP applications with optional workload identity
+- [python_app](#python_app) - Python HTTP applications, optionally internal-only (no HTTPRoute)
 - [postgres_db](#postgres_db) - PostgreSQL database
 - [redis](#redis) - Redis session store for oauth2-proxy
 - [oauth2-proxy-forwardauth](charts/oauth2_proxy_forwardauth/README.md) - Per-app OIDC sessions and Traefik ForwardAuth
@@ -241,6 +242,32 @@ publishes `mucsi96/rust-app` using the `rust-app` version prefix.
 
 ---
 
+## python_app
+
+Deploys Python HTTP services (for example FastAPI on uvicorn) with the same
+non-root, read-only root filesystem and `/healthz` probe defaults as `rust_app`,
+a writable `/tmp`, and `PORT`/`BASE_PATH`/`K8S_POD_IP` from the chart. Set
+`route.enabled: false` for a service that is only reachable inside the cluster
+through its Service.
+
+```yaml
+image: ghcr.io/example/nlp:1
+route:
+  enabled: false
+resources:
+  requests:
+    cpu: 10m
+    memory: 400Mi
+  limits:
+    memory: 600Mi
+```
+
+See [Python App Helm Chart](charts/python_app/README.md) for values and the runtime
+contract. The release workflow publishes `mucsi96/python-app` using the
+`python-app` version prefix.
+
+---
+
 ## postgres_db
 
 Deploys a PostgreSQL database with persistent storage.
@@ -392,9 +419,9 @@ Charts include:
 
 ### Shared chart utilities
 
-Container/static client, Spring, Go, Node and Rust charts use the local Helm library
+Container/static client, Spring, Go, Node, Rust and Python charts use the local Helm library
 [`libraries/app_common`](libraries/app_common/README.md) for authentication
-middleware/filters. The four backend charts also share their API HTTPRoute.
+middleware/filters. The five backend charts also share their API HTTPRoute.
 Both client charts share their SPA HTTPRoute.
 Application releases still own these resources; the library runs no workloads.
 

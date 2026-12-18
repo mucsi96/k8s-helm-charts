@@ -148,13 +148,13 @@ for missing in ["service", "method"]:
     values["excludedRoutes"] = [route]
     render("oauth2_proxy_forwardauth", values, success=False)
 
-for chart in ["spring_app", "go_app", "node_app", "rust_app"]:
+for chart in ["spring_app", "go_app", "node_app", "rust_app", "python_app"]:
     values = {"image": "example/app:1", "host": "hello.example.test", "serviceAccountName": "hello-api", "clientId": "example-client"}
     before = resource(render(chart, values), "HTTPRoute", "-route")
     assert "filters" not in before["spec"]["rules"][0]
 
 AUTH = {"proxyService": "platform-proxy", "proxyPort": 80}
-for chart in ["client_app", "static_client_app", "spring_app", "go_app", "node_app", "rust_app"]:
+for chart in ["client_app", "static_client_app", "spring_app", "go_app", "node_app", "rust_app", "python_app"]:
     for mode in ["api-token", "email-header", "login-gate"]:
         values = {"image": "example/app:1", "host": "hello.example.test", "serviceAccountName": "hello-api", "clientId": "example-client", "auth": {**AUTH, "mode": mode}}
         if chart == "static_client_app":
@@ -219,4 +219,4 @@ index = route["rules"][0]
 assert {match["path"]["value"] for rule in route["rules"] for match in rule["matches"]} == {"/", "/index.html"}
 assert index["filters"][-1]["urlRewrite"]["path"]["replaceFullPath"] == "/index.html"
 
-print(json.dumps({"modes": 3, "invalidConfigurationsRejected": invalid_configurations_rejected, "compatibleAppCharts": 6, "exactForwardAuthExclusions": True, "rootOnlySpa": True, "hostOnlySessionCookie": True, "appOwnedAuth": True, "proxyPolicyResources": 0}))
+print(json.dumps({"modes": 3, "invalidConfigurationsRejected": invalid_configurations_rejected, "compatibleAppCharts": 7, "exactForwardAuthExclusions": True, "rootOnlySpa": True, "hostOnlySessionCookie": True, "appOwnedAuth": True, "proxyPolicyResources": 0}))
