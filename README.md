@@ -52,7 +52,8 @@ env:
 ```
 
 Client apps always use `/` on their own hostname. Nested browser paths are
-internally rewritten to `/index.html`; API chart path prefixes remain configurable.
+internally rewritten to `/index.html`. Backend charts always route `/api`; see
+[backend API routing](#backend-api-routing).
 
 ---
 
@@ -74,8 +75,9 @@ Deploys a Node.js backend application with support for Azure Workload Identity a
 
 | Parameter | Description | Example | Default |
 |-----------|-------------|---------|---------|
-| `basePath` | Base path prefix for the application | `/api` | - |
 | `env` | Environment variables as key-value pairs | See example below | `{}` |
+
+The HTTPRoute always matches `/api`; see [backend API routing](#backend-api-routing).
 
 ### Example values.yaml
 
@@ -83,7 +85,6 @@ Deploys a Node.js backend application with support for Azure Workload Identity a
 image: myregistry.io/my-node-app:1.0.0
 appPort: 8080
 host: api.example.com
-basePath: /api/v1
 serviceAccountName: my-node-app-sa
 clientId: 12345678-1234-1234-1234-123456789abc
 env:
@@ -99,7 +100,8 @@ env:
 Deploys a Spring Boot application with support for Spring Boot Actuator, Azure Workload Identity, config files, and persistent storage.
 
 The container listens on a single port, 8080. The HTTPRoute always matches
-`/api`, so the application serves its public controllers under `/api` itself.
+`/api` (see [backend API routing](#backend-api-routing)), so the application
+serves its public controllers under `/api` itself.
 Actuator runs on the same port; paths outside `/api` (such as `/actuator/**`)
 are reachable only from inside the cluster. Liveness, readiness and startup
 probes call `/actuator/health/{liveness,readiness}` on port 8080. Upgrading from
@@ -196,14 +198,13 @@ Deploys Go HTTP services using the same chart structure and values as
 HTTPRoute, resources and persistent storage.
 
 The application receives `SERVER_PORT` (default 8080), `MANAGEMENT_PORT`
-(default 8082), `BASE_PATH` and `K8S_POD_IP`. Liveness, readiness and startup
-probes use the management listener. Spring-specific environment variables are
-replaced by these runtime settings.
+(default 8082) and `K8S_POD_IP`. Liveness, readiness and startup probes use
+the management listener. The HTTPRoute always matches `/api`. Spring-specific
+environment variables are replaced by these runtime settings.
 
 ```yaml
 image: myregistry.io/my-go-app:1.0.0
 host: api.example.com
-basePath: /api
 serviceAccountName: my-go-app-sa
 clientId: 12345678-1234-1234-1234-123456789abc
 env:
@@ -250,7 +251,7 @@ publishes `mucsi96/rust-app` using the `rust-app` version prefix.
 
 Deploys Python HTTP services (for example FastAPI on uvicorn) with the same
 non-root, read-only root filesystem and `/healthz` probe defaults as `rust_app`,
-a writable `/tmp`, and `PORT`/`BASE_PATH`/`K8S_POD_IP` from the chart. Set
+a writable `/tmp`, and `PORT`/`K8S_POD_IP` from the chart. Set
 `route.enabled: false` for a service that is only reachable inside the cluster
 through its Service.
 
@@ -410,6 +411,31 @@ Charts include:
   optional `auth` proxy reference; see [application authentication](docs/application-auth.md).
 - App charts generate standard header/cache filters and the required auth
   ExtensionRef themselves. Callers configure `auth` rather than manual filters.
+
+### Backend API routing
+
+The backend charts (`spring_app`, `go_app`, `node_app`, `rust_app`,
+`python_app`) share one HTTPRoute from `app-common`. It always matches
+`PathPrefix /api` on the release host and forwards to the Service `appPort`
+without a URL rewrite. Applications serve their public endpoints under `/api`
+themselves. Any path outside `/api`, such as health, metrics, `/actuator/**` or
+internal endpoints, is reachable only from inside the cluster.
+
+#### Migration from `basePath` (breaking)
+
+The `basePath` value and the `BASE_PATH` environment variable were removed from
+all backend charts. (`spring_app` also stops setting `SERVER_SERVLET_CONTEXT_PATH`.)
+Setting `basePath` now fails the render. To migrate:
+
+1. Remove `basePath` from the deploy script or values file.
+2. Serve the public endpoints under `/api` in the application, instead of
+   reading the prefix from `BASE_PATH` or a servlet context path.
+3. Keep health and other operational endpoints outside `/api`, so the Gateway
+   does not expose them.
+4. Update clients that called a prefix other than `/api`.
+
+`spring_app` also drops its separate actuator port; see the
+[spring-app migration](charts/spring_app/README.md#migration-from-the-basepath--actuator-port-chart-breaking).
 
 ### Resource Management
 

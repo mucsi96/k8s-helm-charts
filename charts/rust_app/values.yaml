@@ -1,5 +1,4 @@
 appPort: 8080
-basePath: /
 auth: null
 replicaCount: 1
 imagePullSecrets: []

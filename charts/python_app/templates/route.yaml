@@ -1,3 +1,4 @@
+{{- include "app-common.api.rejectBasePath" . }}
 {{- if .Values.route.enabled }}
 {{- include "app-common.api.route" . }}
 {{- end }}

@@ -39,8 +39,6 @@ spec:
             value: {{ .Values.appPort | quote }}
           - name: MANAGEMENT_PORT
             value: {{ .Values.managementPort | quote }}
-          - name: BASE_PATH
-            value: {{ .Values.basePath | quote }}
           - name: K8S_POD_IP
             valueFrom:
               fieldRef:

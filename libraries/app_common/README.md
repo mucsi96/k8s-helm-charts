@@ -8,7 +8,8 @@ release still owns the resources produced by these helpers.
   document/API endpoints and mode-specific identity forwarding.
 - `app-common.auth.requestFilters`: caller identity stripping and middleware reference.
 - `app-common.auth.apiFilters`: API cache/header policy plus the request filters.
-- `app-common.api.route`: common backend HTTPRoute, with optional proxy-based auth.
+- `app-common.api.route`: common backend HTTPRoute, always `PathPrefix /api`, with optional proxy-based auth.
+- `app-common.api.rejectBasePath`: fails the render when the removed `basePath` value is set.
 - `app-common.client.route`: shared SPA document HTTPRoute and header policy; container clients also include an asset catchall.
 - `app-common.client.backend`: container Service or external TraefikService reference.
 

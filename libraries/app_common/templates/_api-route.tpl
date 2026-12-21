@@ -1,3 +1,11 @@
+{{/* Backend charts call this from route.yaml, also when the route is disabled. */}}
+{{- define "app-common.api.rejectBasePath" -}}
+{{- if hasKey .Values "basePath" -}}
+{{- fail (printf "%s: `basePath` was removed. The HTTPRoute always matches /api; serve public endpoints under /api in the app. See the backend API routing migration in the k8s-helm-charts README." .Chart.Name) -}}
+{{- end -}}
+{{- end -}}
+
+{{/* Backend HTTPRoute: always PathPrefix /api, no URL rewrite. Paths outside /api stay cluster-internal. */}}
 {{- define "app-common.api.route" -}}
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -17,7 +25,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: {{ .Values.basePath | default "/" | quote }}
+            value: "/api"
       {{- if ne .Values.auth nil }}
       filters:
         {{- include "app-common.auth.apiFilters" . | nindent 8 }}

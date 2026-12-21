@@ -48,7 +48,7 @@ assert "filters" not in get(minimal, "HTTPRoute")["spec"]["rules"][0]
 
 configured = copy.deepcopy(BASE)
 configured.update({
-    "appPort": 8090, "basePath": "/api", "imagePullSecrets": [{"name": "ghcr-pull"}],
+    "appPort": 8090, "imagePullSecrets": [{"name": "ghcr-pull"}],
     "health": {"livenessPath": "/live", "readinessPath": "/readyz"},
     "env": {"RUST_LOG": "info", "CONFIG_FILE": "/config/app.json"},
     "configFile": [{"name": "app.json", "mountPath": "/config/app.json", "data": base64.b64encode(b'{"mode":"fixture"}').decode()}],

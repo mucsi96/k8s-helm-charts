@@ -1,8 +1,5 @@
-{{- if hasKey .Values "basePath" }}
-{{- fail "spring-app: `basePath` was removed. The HTTPRoute always matches /api; serve public controllers under /api in the app. See the chart README migration section." }}
-{{- end }}
+{{- include "app-common.api.rejectBasePath" . }}
 {{- if hasKey .Values "springActuatorPort" }}
 {{- fail "spring-app: `springActuatorPort` was removed. Actuator and the health probes use the http port 8080. See the chart README migration section." }}
 {{- end }}
-{{- $values := merge (dict "basePath" "/api") (deepCopy .Values) }}
-{{- include "app-common.api.route" (dict "Release" .Release "Values" $values) }}
+{{- include "app-common.api.route" . }}

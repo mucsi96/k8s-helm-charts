@@ -47,6 +47,7 @@ jobs:
           python3 scripts/check_rust_app.py
           python3 scripts/check_python_app.py
           python3 scripts/check_spring_app.py
+          python3 scripts/check_api_route.py
           python3 scripts/check_forwardauth.py
           python3 scripts/check_forwardauth_login.py
           python3 scripts/check_spa_frontend.py

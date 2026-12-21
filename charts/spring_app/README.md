@@ -16,7 +16,8 @@ helm install my-spring-app mucsi96/spring-app
   on `appPort`.
 - The HTTPRoute always matches `PathPrefix /api` and forwards to that port,
   without a URL rewrite. The chart sets no servlet context path, so the
-  application serves its public controllers under `/api` itself.
+  application serves its public controllers under `/api` itself. All backend
+  charts share this route; see [backend API routing](../../README.md#backend-api-routing).
 - Paths outside `/api`, such as `/actuator/**` or internal endpoints, are not
   routed by the Gateway. They can be reached only from inside the cluster.
 - The liveness and startup probes call `/actuator/health/liveness`, and the

@@ -37,7 +37,7 @@ The cookie name is fixed across apps. Secure, HttpOnly, Path=/ and no Domain
 attribute keep each cookie scoped to its own hostname. This is a separate session
 per app, not shared sign-in state. Keep registrations and cookie secrets per-app.
 Client apps always use `/`; nested routes rewrite to `/index.html`. Backend
-charts retain their API `basePath`, such as `/api`; `spring-app` always uses `/api`.
+charts always route `/api`.
 
 Backend JWT issuer/audience/scope/role checks and mutation CSRF protection remain
 mandatory for API-token applications. Do not expose the private auth endpoints.
