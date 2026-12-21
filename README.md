@@ -98,13 +98,20 @@ env:
 
 Deploys a Spring Boot application with support for Spring Boot Actuator, Azure Workload Identity, config files, and persistent storage.
 
+The container listens on a single port, 8080. The HTTPRoute always matches
+`/api`, so the application serves its public controllers under `/api` itself.
+Actuator runs on the same port; paths outside `/api` (such as `/actuator/**`)
+are reachable only from inside the cluster. Liveness, readiness and startup
+probes call `/actuator/health/{liveness,readiness}` on port 8080. Upgrading from
+the `basePath`/`springActuatorPort` chart is a breaking change; see the
+[migration guide](charts/spring_app/README.md#migration-from-the-basepath--actuator-port-chart-breaking).
+
 ### Required Values
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
 | `image` | Container image for the application | `myregistry.io/my-spring-app:1.0.0` |
-| `appPort` | Application port | `8080` |
-| `springActuatorPort` | Spring Actuator management port | `8082` |
+| `appPort` | Service port (container port is 8080) | `8080` |
 | `host` | Hostname for the HTTPRoute | `api.example.com` |
 | `serviceAccountName` | Kubernetes service account name | `my-app-sa` |
 | `clientId` | Azure AD client ID for workload identity | `12345678-1234-1234-1234-123456789abc` |
@@ -115,7 +122,6 @@ Deploys a Spring Boot application with support for Spring Boot Actuator, Azure W
 
 | Parameter | Description | Example | Default |
 |-----------|-------------|---------|---------|
-| `basePath` | Base path prefix for the application | `/api` | - |
 | `env` | Environment variables as key-value pairs | See example below | `{}` |
 | `configFile` | Array of config files to mount as secrets | See example below | `[]` |
 | `persistentVolumeClaims` | Array of PVCs to create and mount | See example below | `[]` |
@@ -148,9 +154,7 @@ Each PVC entry supports:
 ```yaml
 image: myregistry.io/my-spring-app:1.0.0
 appPort: 8080
-springActuatorPort: 8082
 host: api.example.com
-basePath: /api
 serviceAccountName: my-spring-app-sa
 clientId: 12345678-1234-1234-1234-123456789abc
 springAdminServerHost: spring-admin.example.com
@@ -411,7 +415,7 @@ Charts include:
 
 - Sensible resource requests and limits
 - Configurable deployment parameters
-- Liveness and startup probes
+- Liveness, readiness and startup probes
 
 ---
 

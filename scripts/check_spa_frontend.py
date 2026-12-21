@@ -86,7 +86,7 @@ def main(*, external=False):
     assert not any(item['kind'] == 'HTTPRoute' and item['metadata']['name'].endswith('-frontend') for item in resources)
     rendered_api = subprocess.run(['helm', 'template', 'api-origin', str(ROOT / 'charts/spring_app'), '-f', '-'],
                                  input=yaml.safe_dump({'image': 'example/api:1', 'host': 'localhost', 'appPort': origin_port,
-                                                      'basePath': '/api', 'clientId': 'fixture-api', 'auth': client_values['auth']}),
+                                                      'clientId': 'fixture-api', 'auth': client_values['auth']}),
                                  capture_output=True, text=True, check=True)
     api_resources = [item for item in yaml.safe_load_all(rendered_api.stdout) if item and item['kind'] in {'HTTPRoute', 'Middleware'}]
     for item in api_resources:

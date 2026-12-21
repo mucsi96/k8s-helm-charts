@@ -62,7 +62,9 @@ def main():
                 values = {'host': 'app.example.test', 'staticOrigin': 'fixture.z1.web.core.windows.net'}
             variants = [values]
             variants.extend({**values, 'auth': {'proxyService': 'fixture-proxy', 'mode': mode}} for mode in ['api-token', 'email-header', 'login-gate'])
-            if name not in {'client_app', 'static_client_app'}:
+            if name == 'spring_app':
+                variants.append({**variants[1], 'appPort': 8090})
+            elif name not in {'client_app', 'static_client_app'}:
                 variants.append({**variants[1], 'basePath': '/api/v1', 'appPort': 8090})
             for variant in variants:
                 rendered = render(chart, variant)
