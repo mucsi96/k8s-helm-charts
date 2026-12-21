@@ -1,6 +1,5 @@
 appPort: 8080
 auth: null
-springActuatorPort: 8082
 persistentVolumeClaims: []
 resources:
   requests:

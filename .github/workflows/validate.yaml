@@ -46,6 +46,8 @@ jobs:
           helm lint charts/python_app --set image=example/python-app:1 --set route.enabled=false
           python3 scripts/check_rust_app.py
           python3 scripts/check_python_app.py
+          python3 scripts/check_spring_app.py
+          python3 scripts/check_api_route.py
           python3 scripts/check_forwardauth.py
           python3 scripts/check_forwardauth_login.py
           python3 scripts/check_spa_frontend.py

@@ -15,9 +15,11 @@ helm upgrade my-rust-app mucsi96/rust-app --install \
 
 ## Runtime contract
 
-The chart supplies `LISTEN_ADDR=0.0.0.0:<appPort>`, `BASE_PATH` and `K8S_POD_IP`.
-Applications must bind to the configured port, serve their configured route
-prefix without a URL rewrite, and handle SIGTERM gracefully. Health probes use
+The chart supplies `LISTEN_ADDR=0.0.0.0:<appPort>` and `K8S_POD_IP`.
+Applications must bind to the configured port, serve their public endpoints
+under `/api` (the HTTPRoute always matches `/api`, without a URL rewrite; see
+[backend API routing](../../README.md#backend-api-routing)), and handle SIGTERM
+gracefully. Health probes use
 the same HTTP listener, defaulting to `/healthz`, matching Observatory's current
 Rust contract. Apps with dependency-aware readiness (for example `/readyz`)
 should override `health.readinessPath`; startup uses that readiness path too.
@@ -36,7 +38,6 @@ can use Kubernetes-native hooks if the cluster supports them.
 | `image` | Complete versioned container image reference | Required |
 | `host` | HTTPRoute hostname | Required |
 | `appPort` | Container/Service HTTP port and `LISTEN_ADDR` port | `8080` |
-| `basePath` | HTTPRoute prefix and `BASE_PATH` | `/` |
 | `auth` | Proxy reference; chart owns API authentication and header policies | `null` |
 | `replicaCount` | Deployment replicas | `1` |
 | `imagePullSecrets` | Existing registry credential references | `[]` |
@@ -58,7 +59,7 @@ can use Kubernetes-native hooks if the cluster supports them.
 | `resources.requests` | CPU/memory requests | `10m` / `64Mi` |
 | `resources.limits` | Memory limit; CPU is not limited by default | `256Mi` |
 
-Configure chart-owned environment variables with `appPort`/`basePath`, not `env`.
+Configure the chart-owned port with `appPort`, not `env`.
 The env/file Secrets are only created when configured; their checksums roll pods
 when chart-managed values change. Existing `envFrom`/volume data needs an explicit
 rollout (for example a `podAnnotations` checksum managed by the deploy job).

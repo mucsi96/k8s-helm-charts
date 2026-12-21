@@ -63,7 +63,7 @@ def main():
             variants = [values]
             variants.extend({**values, 'auth': {'proxyService': 'fixture-proxy', 'mode': mode}} for mode in ['api-token', 'email-header', 'login-gate'])
             if name not in {'client_app', 'static_client_app'}:
-                variants.append({**variants[1], 'basePath': '/api/v1', 'appPort': 8090})
+                variants.append({**variants[1], 'appPort': 8090})
             for variant in variants:
                 rendered = render(chart, variant)
                 assert render(package, variant) == rendered, f'{name}: packaged chart changed behavior'

@@ -11,9 +11,5 @@ spec:
       targetPort: http
       protocol: TCP
       name: http
-    - port: {{ required "springActuatorPort value is required!" .Values.springActuatorPort }}
-      targetPort: actuator
-      protocol: TCP
-      name: actuator
   selector:
     app: {{ .Release.Name }}

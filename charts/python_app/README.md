@@ -16,9 +16,10 @@ helm upgrade my-nlp mucsi96/python-app --install \
 
 ## Runtime contract
 
-The chart supplies `PORT=<appPort>`, `BASE_PATH` and `K8S_POD_IP`. The
-application must listen on `0.0.0.0:$PORT`, serve its route prefix without a URL
-rewrite, and handle SIGTERM gracefully (uvicorn does). Health probes use the same
+The chart supplies `PORT=<appPort>` and `K8S_POD_IP`. The application must
+listen on `0.0.0.0:$PORT`, serve its public endpoints under `/api` (the HTTPRoute
+always matches `/api`, without a URL rewrite; see [backend API routing](../../README.md#backend-api-routing)),
+and handle SIGTERM gracefully (uvicorn does). Health probes use the same
 listener, defaulting to `/healthz`; startup and readiness use
 `health.readinessPath`, so a service that loads a model at startup should only
 report ready once it is loaded. The startup probe allows 60 s.
@@ -45,7 +46,6 @@ outside the cluster can reach it through the gateway.
 | `route.enabled` | Render the HTTPRoute (and the auth Middleware when `auth` is set) | `true` |
 | `host` | HTTPRoute hostname | Required when the route is on |
 | `appPort` | Container/Service HTTP port and `PORT` | `8080` |
-| `basePath` | HTTPRoute prefix and `BASE_PATH` | `/` |
 | `auth` | Proxy reference; chart owns API authentication and header policies. Only with the route on | `null` |
 | `replicaCount` | Deployment replicas | `1` |
 | `imagePullSecrets` | Existing registry credential references | `[]` |
@@ -68,8 +68,8 @@ outside the cluster can reach it through the gateway.
 | `resources.limits` | Memory limit; CPU is not limited by default | `512Mi` |
 
 Python services vary widely in memory (a language model can take several hundred
-MB), so set `resources` from measured usage. Configure chart-owned environment
-variables with `appPort`/`basePath`, not `env`. The env/file Secrets are only
+MB), so set `resources` from measured usage. Configure the chart-owned port with
+`appPort`, not `env`. The env/file Secrets are only
 created when configured; their checksums roll pods when chart-managed values
 change.
 

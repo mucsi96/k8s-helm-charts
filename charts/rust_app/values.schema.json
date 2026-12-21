@@ -6,7 +6,6 @@
     "image": {"type": "string", "minLength": 1},
     "host": {"type": "string", "pattern": "^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$"},
     "appPort": {"type": "integer", "minimum": 1, "maximum": 65535},
-    "basePath": {"type": "string", "pattern": "^/"},
     "replicaCount": {"type": "integer", "minimum": 0},
     "imagePullSecrets": {"type": "array", "items": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string", "minLength": 1}}}},
     "serviceAccountName": {"type": "string"},
@@ -16,7 +15,7 @@
       "automountServiceAccountToken": {"type": "boolean"},
       "annotations": {"type": "object", "additionalProperties": {"type": "string"}}
     }},
-    "env": {"type": "object", "propertyNames": {"not": {"enum": ["LISTEN_ADDR", "BASE_PATH", "K8S_POD_IP"]}}, "additionalProperties": {"type": ["string", "number", "boolean"]}},
+    "env": {"type": "object", "propertyNames": {"not": {"enum": ["LISTEN_ADDR", "K8S_POD_IP"]}}, "additionalProperties": {"type": ["string", "number", "boolean"]}},
     "envFrom": {"type": "array", "items": {"type": "object"}},
     "configFile": {"type": "array", "items": {"type": "object", "required": ["name", "mountPath", "data"], "properties": {
       "name": {"type": "string", "pattern": "^[a-zA-Z0-9._-]+$"},

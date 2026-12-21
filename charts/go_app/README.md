@@ -12,7 +12,6 @@ helm repo update
 helm upgrade my-go-app mucsi96/go-app --install \
   --set image=myregistry.io/my-go-app:1.0.0 \
   --set host=api.example.com \
-  --set basePath=/api \
   --set serviceAccountName=my-go-app-sa \
   --set clientId=12345678-1234-1234-1234-123456789abc
 ```
@@ -27,7 +26,6 @@ helm upgrade my-go-app mucsi96/go-app --install \
 | `clientId` | Azure client ID for workload identity | Required |
 | `appPort` | Application container and Service port; sets `SERVER_PORT` | `8080` |
 | `managementPort` | Health listener container and Service port; sets `MANAGEMENT_PORT` | `8082` |
-| `basePath` | Route prefix, also supplied as `BASE_PATH` | `/` |
 | `auth` | Proxy reference; chart owns API authentication and header policies | `null` |
 | `health.livenessPath` | Liveness endpoint on the management listener | `/health/liveness` |
 | `health.readinessPath` | Readiness and startup endpoint on the management listener | `/health/readiness` |
@@ -40,14 +38,15 @@ helm upgrade my-go-app mucsi96/go-app --install \
 | `resources.limits.cpu` | CPU limit; set to null to omit | `500m` |
 
 Applications must listen on `SERVER_PORT` and `MANAGEMENT_PORT`, expose the
-configured health endpoints, and handle SIGTERM. The route preserves its path;
-the application must serve the configured prefix. `BASE_PATH` is available to
-applications that configure their routing from the environment. The management
+configured health endpoints, and handle SIGTERM. The HTTPRoute always matches
+`/api` and preserves the path, so the application serves its public endpoints
+under `/api`. `basePath` and `BASE_PATH` were removed; see
+[backend API routing](../../README.md#backend-api-routing). The management
 listener is exposed on the internal Service but is not routed through the public
 HTTPRoute. As in the Spring chart, the image must include `sh` and `sleep` for
 the ten-second pre-stop drain hook.
 
-The chart sets the port/base-path environment variables directly; configure
+The chart sets the port environment variables directly; configure
 them with chart values rather than duplicate entries under `env`.
 
 ## Authentication

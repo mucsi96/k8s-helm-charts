@@ -58,7 +58,7 @@ assert not any(item["kind"] in {"HTTPRoute", "Middleware"} for item in internal)
 
 configured = copy.deepcopy(BASE)
 configured.update({
-    "appPort": 8090, "basePath": "/api", "imagePullSecrets": [{"name": "ghcr-pull"}],
+    "appPort": 8090, "imagePullSecrets": [{"name": "ghcr-pull"}],
     "health": {"livenessPath": "/live", "readinessPath": "/readyz"},
     "env": {"LOG_LEVEL": "info", "CONFIG_FILE": "/config/app.json"},
     "configFile": [{"name": "app.json", "mountPath": "/config/app.json", "data": base64.b64encode(b'{"mode":"fixture"}').decode()}],

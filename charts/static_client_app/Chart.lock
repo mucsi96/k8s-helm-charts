@@ -1,6 +1,6 @@
 dependencies:
 - name: app-common
   repository: file://../../libraries/app_common
-  version: 6.0.0
-digest: sha256:3b67ab5a28bb2d16dae4afaef1507a35eb54aea859e5eaa0b59def291061ed04
-generated: "2026-10-30T15:10:19.064214775+01:00"
+  version: 7.0.0
+digest: sha256:63d43d3d6d9ae6fb7065abe0fef9464e20e11e6faf3c6363ab53bece15ac0726
+generated: "2026-12-21T15:19:22.420080671+01:00"

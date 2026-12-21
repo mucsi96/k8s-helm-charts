@@ -20,3 +20,9 @@ helm install my-node-app mucsi96/node-app
 | `resources.requests.cpu` | CPU request | `20m` |
 | `resources.limits.memory` | Memory limit | `500Mi` |
 | `resources.limits.cpu` | CPU limit | `500m` |
+
+## API routing
+
+The HTTPRoute always matches `/api` without a URL rewrite, so the application
+serves its public endpoints under `/api`. `basePath` and `BASE_PATH` were removed;
+see [backend API routing](../../README.md#backend-api-routing).

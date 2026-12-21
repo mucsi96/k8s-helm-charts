@@ -29,16 +29,10 @@ spec:
         ports:
         - name: http
           containerPort: 8080
-        - name: actuator
-          containerPort: 8082
         envFrom:
           - secretRef:
               name: {{ .Release.Name }}-env
         env:
-          - name: SERVER_SERVLET_CONTEXT_PATH
-            value: "{{ .Values.basePath }}"
-          - name: SPRING_ACTUATOR_PORT
-            value: "8082"
           - name: SPRING_ADMIN_SERVER_HOST
             value: "{{ .Values.springAdminServerHost }}"
           - name: SPRING_ADMIN_SERVER_PORT
@@ -50,12 +44,16 @@ spec:
         livenessProbe:
           httpGet:
             path: /actuator/health/liveness
-            port: 8082
+            port: http
           initialDelaySeconds: 15
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: http
         startupProbe:
           httpGet:
             path: /actuator/health/liveness
-            port: 8082
+            port: http
           initialDelaySeconds: 10
           failureThreshold: 30
         lifecycle:

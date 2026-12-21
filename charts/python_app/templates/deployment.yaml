@@ -63,8 +63,6 @@ spec:
           env:
             - name: PORT
               value: {{ .Values.appPort | quote }}
-            - name: BASE_PATH
-              value: {{ .Values.basePath | quote }}
             - name: K8S_POD_IP
               valueFrom:
                 fieldRef:
