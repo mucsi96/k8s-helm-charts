@@ -3,6 +3,19 @@ entries:
   client-app:
   - apiVersion: v2
     appVersion: "1.0"
+    created: "2026-12-21T14:33:30.086258569Z"
+    dependencies:
+    - name: app-common
+      repository: file://../../libraries/app_common
+      version: 7.0.0
+    description: A Helm chart for client app deployment
+    digest: 517ebce676644272b4879005ca429cc38e6fefde45ff147ff3c1fd4193b130c0
+    name: client-app
+    urls:
+    - https://github.com/mucsi96/k8s-helm-charts/releases/download/client-app-30.0.0/client-app-30.0.0.tgz
+    version: 30.0.0
+  - apiVersion: v2
+    appVersion: "1.0"
     created: "2026-10-30T14:35:23.835801175Z"
     dependencies:
     - name: app-common
@@ -172,6 +185,19 @@ entries:
   go-app:
   - apiVersion: v2
     appVersion: "1.0"
+    created: "2026-12-21T14:33:30.282538435Z"
+    dependencies:
+    - name: app-common
+      repository: file://../../libraries/app_common
+      version: 7.0.0
+    description: A Helm chart for Go app deployment
+    digest: 593a2762b0c17bc8b1d0d82e1b68258ad7cdbfa6555e615a0c4bc9370e83c7a5
+    name: go-app
+    urls:
+    - https://github.com/mucsi96/k8s-helm-charts/releases/download/go-app-9.0.0/go-app-9.0.0.tgz
+    version: 9.0.0
+  - apiVersion: v2
+    appVersion: "1.0"
     created: "2026-10-30T14:35:24.024298883Z"
     dependencies:
     - name: app-common
@@ -267,6 +293,19 @@ entries:
     - https://github.com/mucsi96/k8s-helm-charts/releases/download/go-app-1.0.0/go-app-1.0.0.tgz
     version: 1.0.0
   node-app:
+  - apiVersion: v2
+    appVersion: "1.0"
+    created: "2026-12-21T14:33:30.484038951Z"
+    dependencies:
+    - name: app-common
+      repository: file://../../libraries/app_common
+      version: 7.0.0
+    description: A Helm chart for NodeJs app deployment
+    digest: 4c3feae1a33b158868160a7023df88b28b929a6ecea2387ae8c02812ff6382fc
+    name: node-app
+    urls:
+    - https://github.com/mucsi96/k8s-helm-charts/releases/download/node-app-28.0.0/node-app-28.0.0.tgz
+    version: 28.0.0
   - apiVersion: v2
     appVersion: "1.0"
     created: "2026-10-30T14:35:24.283359337Z"
@@ -598,6 +637,21 @@ entries:
   python-app:
   - apiVersion: v2
     appVersion: "1.0"
+    created: "2026-12-21T14:33:31.163129791Z"
+    dependencies:
+    - name: app-common
+      repository: file://../../libraries/app_common
+      version: 7.0.0
+    description: A Helm chart for Python HTTP applications, with an optional public
+      route
+    digest: fee2074055aa2a4e5ea115c49e889cd95e849621bf637a53263247d0969e6ae0
+    name: python-app
+    type: application
+    urls:
+    - https://github.com/mucsi96/k8s-helm-charts/releases/download/python-app-2.0.0/python-app-2.0.0.tgz
+    version: 2.0.0
+  - apiVersion: v2
+    appVersion: "1.0"
     created: "2026-12-18T19:26:11.62913773Z"
     dependencies:
     - name: app-common
@@ -640,6 +694,20 @@ entries:
     - https://github.com/mucsi96/k8s-helm-charts/releases/download/redis-1.0.0/redis-1.0.0.tgz
     version: 1.0.0
   rust-app:
+  - apiVersion: v2
+    appVersion: "1.0"
+    created: "2026-12-21T14:33:31.596622678Z"
+    dependencies:
+    - name: app-common
+      repository: file://../../libraries/app_common
+      version: 7.0.0
+    description: A Helm chart for distroless Rust HTTP applications
+    digest: cbc653ac23335379fa7459875a932bd170192900d65d9e94ae52d706ecdf465e
+    name: rust-app
+    type: application
+    urls:
+    - https://github.com/mucsi96/k8s-helm-charts/releases/download/rust-app-8.0.0/rust-app-8.0.0.tgz
+    version: 8.0.0
   - apiVersion: v2
     appVersion: "1.0"
     created: "2026-10-30T14:35:25.275454158Z"
@@ -735,6 +803,19 @@ entries:
     - https://github.com/mucsi96/k8s-helm-charts/releases/download/rust-app-1.0.0/rust-app-1.0.0.tgz
     version: 1.0.0
   spring-app:
+  - apiVersion: v2
+    appVersion: "1.0"
+    created: "2026-12-21T14:33:31.807337106Z"
+    dependencies:
+    - name: app-common
+      repository: file://../../libraries/app_common
+      version: 7.0.0
+    description: A Helm chart for Spring app deployment
+    digest: 2860395309b49cf49c5a6ad6dcb5458b5ac43abec2020d7c6adc7f5c895f1bf0
+    name: spring-app
+    urls:
+    - https://github.com/mucsi96/k8s-helm-charts/releases/download/spring-app-38.0.0/spring-app-38.0.0.tgz
+    version: 38.0.0
   - apiVersion: v2
     appVersion: "1.0"
     created: "2026-10-30T14:35:25.62352509Z"
@@ -870,6 +951,19 @@ entries:
   static-client-app:
   - apiVersion: v2
     appVersion: "1.0"
+    created: "2026-12-21T14:33:32.064194108Z"
+    dependencies:
+    - name: app-common
+      repository: file://../../libraries/app_common
+      version: 7.0.0
+    description: Gateway hosting for static clients on external HTTPS storage origins
+    digest: 934d225a7d2f62e1f5432b4c4407b386b3ccab529ef745af29ee4e8f6510a79d
+    name: static-client-app
+    urls:
+    - https://github.com/mucsi96/k8s-helm-charts/releases/download/static-client-app-6.0.0/static-client-app-6.0.0.tgz
+    version: 6.0.0
+  - apiVersion: v2
+    appVersion: "1.0"
     created: "2026-10-30T14:35:25.946091345Z"
     dependencies:
     - name: app-common
@@ -933,4 +1027,4 @@ entries:
     urls:
     - https://github.com/mucsi96/k8s-helm-charts/releases/download/static-client-app-1.0.0/static-client-app-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-18T19:26:12.496989022Z"
+generated: "2026-12-21T14:33:32.064409228Z"
